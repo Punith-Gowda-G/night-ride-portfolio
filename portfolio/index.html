@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Night Ride — Punith Gowda G | AI/ML Engineer &amp; Full Stack Developer</title>
+  <meta name="description" content="Drive through Punith Gowda G's interactive Night Ride portfolio — featuring CricShift win probability analytics, EstateIQ house price predictor, Paradise Palace, FurEver Pet Care, and interactive 360° project rooms.">
+  <meta property="og:title" content="Night Ride — Punith Gowda G | AI/ML Engineer & Full Stack Developer">
+  <meta property="og:description" content="An interactive midnight city drive through Punith Gowda G's AI/ML and full-stack software portfolio.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b1426%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-weight=%22800%22 font-size=%2228%22 fill=%22%23ffd25a%22>PG</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/night-ride-v2.css">
+</head>
+<body class="ride" data-mood="midnight">
+  <div id="road-length" aria-hidden="true"></div>
+
+  <main id="ride">
+    <!-- ============ 3D NIGHT AVENUE STAGE ============ -->
+    <div id="street">
+      <canvas id="city" aria-label="Interactive night drive through Punith Gowda G's portfolio boulevard"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <div id="intro">
+        <div class="intro-kicker"><i></i><span>Bengaluru · AI/ML &amp; Full-Stack</span></div>
+        <h1>Punith <em>Gowda</em> G</h1>
+        <p>Night Ride Portfolio · Drive to explore</p>
+      </div>
+
+      <header class="bar">
+        <button class="logo" data-home aria-label="Return to start">PG<span>.</span></button>
+        <div class="tools">
+          <button id="mood" class="hud-btn" title="Switch atmosphere" aria-label="Switch lighting atmosphere">
+            <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="hide-sm">Midnight</span>
+          </button>
+          <button id="sound" class="hud-btn icon-only" title="Enable night drive audio" aria-label="Toggle ambient audio" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </button>
+          <button id="motion" class="hud-btn icon-only" title="Reduce motion" aria-label="Reduce motion" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z"/></svg>
+          </button>
+          <button id="overview-open" class="hud-btn">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span class="hide-sm">Overview</span>
+          </button>
+          <button id="guide-open" class="hud-btn">
+            <svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zm6-3v15m6-12v15"/></svg>
+            <span>City guide</span>
+          </button>
+        </div>
+      </header>
+
+      <button id="enter" hidden><span></span> →</button>
+
+      <footer>
+        <div class="hint">
+          <span id="hint">Scroll to drive ↓</span>
+          <span class="sep">·</span>
+          <span id="metres">000 m</span>
+          <span class="sep">·</span>
+          <span id="speed">00 km/h</span>
+        </div>
+        <nav aria-label="Drive to a landmark">
+          <button class="step" id="prev" aria-label="Previous stop">←</button>
+          <div id="waypoints"></div>
+          <button class="step" id="next" aria-label="Next stop">→</button>
+        </nav>
+      </footer>
+    </div>
+
+    <!-- ============ ROOM INTERIOR STAGE ============ -->
+    <section id="room" role="region" aria-labelledby="location" hidden>
+      <div class="place">
+        <button id="desk-book" aria-label="Read case study journal"><span>+</span></button>
+      </div>
+      <div class="room-haze" aria-hidden="true"></div>
+
+      <div class="bar">
+        <button class="back" id="leave">← &nbsp;Back to street</button>
+        <button id="tour">Next stop →</button>
+      </div>
+
+      <div class="room-copy">
+        <p class="label" id="kind"></p>
+        <h2 id="location" tabindex="-1"></h2>
+        <p id="description"></p>
+        <div class="buttons">
+          <button class="primary read"></button>
+          <button id="extra"></button>
+          <a id="live-link" href="#" target="_blank" rel="noopener" hidden>Live app ↗</a>
+          <a id="git" href="https://github.com/Punith-Gowda-G" target="_blank" rel="noopener">Visit GitHub ↗</a>
+        </div>
+      </div>
+
+      <button id="focus" aria-label="Explore 360°" aria-expanded="false">Explore 360°</button>
+
+      <div id="sphere" hidden>
+        <canvas id="view360" tabindex="0" aria-label="Drag or use arrow keys to look around 360 degrees. Use plus or minus to zoom."></canvas>
+        <div id="markers"></div>
+        <div id="status360" role="status">Opening 360° view…</div>
+        <div id="tour-head"><b></b><span></span></div>
+        <div id="tour-tools">
+          <button id="object-list">Explore</button>
+        </div>
+        <div id="pan-controls">
+          <button aria-label="Zoom out" data-adjust="-1">−</button>
+          <button aria-label="Turn left" data-turn="-1">←</button>
+          <button id="compass" title="Reset view" aria-label="Reset view">000°</button>
+          <button aria-label="Turn right" data-turn="1">→</button>
+          <button aria-label="Zoom in" data-adjust="1">+</button>
+        </div>
+      </div>
+
+      <button id="hot"><b>+</b><span></span></button>
+      <button class="photo" title="Open my journal">
+        <img src="assets/images/profile.png" alt="Portrait of Punith Gowda G" onerror="this.src='assets/images/profile.jpg'">
+        <span>Punith Gowda G</span>
+      </button>
+      <a class="letter" href="mailto:punithgowdag789@gmail.com">
+        <em>For Punith</em>
+        <strong>punithgowdag789@gmail.com ↗</strong>
+      </a>
+    </section>
+  </main>
+
+  <!-- ============ CITY GUIDE MODAL ============ -->
+  <dialog id="map" aria-labelledby="map-title">
+    <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+    <p class="label">Night Ride · Route Map</p>
+    <h2 id="map-title">City guide</h2>
+    <p>Cruise down the boulevard or jump straight inside any destination.</p>
+    <div id="map-list"></div>
+    <p class="manual">Controls: Scroll, Arrow keys, or Space to drive · Enter to step inside · Esc to return.</p>
+    <div class="guide-foot">
+      <button type="button" class="pill-btn" id="guide-overview">Open classic Bento overview →</button>
+      <a class="pill-btn" href="assets/resume/resume.pdf" download>Download Resume PDF</a>
+    </div>
+  </dialog>
+
+  <!-- ============ ROOM COLLECTION DRAWER ============ -->
+  <dialog id="collection" aria-labelledby="collection-title">
+    <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+    <p class="label" id="collection-tag"></p>
+    <h2 id="collection-title"></h2>
+    <div id="items"></div>
+  </dialog>
+
+  <!-- ============ ACTIVITY MODAL (QUIZ / POSTCARD / SOUVENIR) ============ -->
+  <dialog id="activity" aria-labelledby="activity-title">
+    <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+    <p class="label" id="activity-tag"></p>
+    <h2 id="activity-title"></h2>
+    <div id="assignment"></div>
+  </dialog>
+
+  <!-- ============ 3D CASE STUDY JOURNAL READER ============ -->
+  <dialog id="reader" aria-labelledby="book-title">
+    <div class="bar">
+      <button class="back" id="put-down">← &nbsp;Put down</button>
+      <span id="book-title"></span>
+    </div>
+    <div id="volume">
+      <div class="leaf left"></div>
+      <div class="leaf right"></div>
+      <div id="turning" inert aria-hidden="true">
+        <div class="front"></div>
+        <div class="reverse"></div>
+      </div>
+    </div>
+    <div id="reading-controls">
+      <button id="last-spread" aria-label="Previous page">←</button>
+      <output id="counter" aria-live="polite"></output>
+      <button id="next-spread" aria-label="Next page">→</button>
+    </div>
+  </dialog>
+
+  <!-- ============ INTERACTIVE PROJECT SANDBOXES ============ -->
+  <dialog id="try" aria-labelledby="try-title">
+    <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+    <p class="label" id="try-kicker"></p>
+    <h2 id="try-title"></h2>
+
+    <!-- 1. EstateIQ Estimator -->
+    <div id="estate-demo" hidden>
+      <div class="presets" id="eiq-presets"></div>
+      <div class="demo-grid">
+        <div class="eiq-stage">
+          <div class="eiq-card" id="eiq-3d" title="Drag to tilt in 3D · Double-click to reset">
+            <small>EstateIQ · Live Estimate (Drag to Tilt)</small>
+            <h3 id="eiq-card-title">2 BHK · JP Nagar</h3>
+            <p id="eiq-card-sub">1,180 sq.ft · 2 Bath · 1 Parking</p>
+            <div class="eiq-price" id="eiq-price">₹74.6 L</div>
+            <div class="eiq-ppsf" id="eiq-ppsf">≈ ₹6,322 / sq.ft</div>
+          </div>
+          <div class="eiq-breakdown" id="eiq-breakdown"></div>
+        </div>
+        <form class="eiq-form" onsubmit="return false">
+          <label>Bengaluru Locality
+            <select id="eiq-loc">
+              <option value="JP Nagar">JP Nagar</option>
+              <option value="Indiranagar">Indiranagar</option>
+              <option value="Koramangala">Koramangala</option>
+              <option value="Whitefield">Whitefield</option>
+              <option value="Electronic City">Electronic City</option>
+            </select>
+          </label>
+          <label><span>Area <strong id="eiq-sqft-out">1,180 sq.ft</strong></span>
+            <input type="range" id="eiq-sqft" min="600" max="3600" step="20" value="1180">
+          </label>
+          <div class="eiq-row">
+            <label>BHK
+              <select id="eiq-bhk"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select>
+            </label>
+            <label>Bath
+              <select id="eiq-bath"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select>
+            </label>
+            <label>Parking
+              <select id="eiq-park"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option></select>
+            </label>
+          </div>
+          <label><span>Property Age <strong id="eiq-age-out">4 yrs</strong></span>
+            <input type="range" id="eiq-age" min="0" max="18" step="1" value="4">
+          </label>
+          <p class="manual">Illustrative regression preview inspired by EstateIQ. <a href="https://house-price-predictor-six-nu.vercel.app/" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline;">Open full live app ↗</a></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- 2. CricShift Probability Simulator -->
+    <div id="replay" hidden>
+      <div class="cs-head">
+        <div>
+          <strong id="cs-score">Need 14 off 6</strong>
+          <div class="manual" id="cs-wkts">2 wickets in hand</div>
+        </div>
+        <div style="text-align:right">
+          <span class="label" style="display:block">Win Probability</span>
+          <span class="cs-prob-num" id="cs-prob">62.4%</span>
+        </div>
+      </div>
+      <div class="cs-prob-track"><div class="cs-prob-fill" id="cs-prob-bar" style="width:62%"></div></div>
+      <svg id="cs-chart" class="cs-chart" viewBox="0 0 420 132" aria-label="Live win probability chart"></svg>
+      <div class="cs-feed" id="cs-feed"></div>
+      <p id="cs-comment">Bowl any delivery below to watch the live ML win-probability curve bend.</p>
+      <div class="cs-actions">
+        <button type="button" data-ball="0">• Dot</button>
+        <button type="button" data-ball="1">1</button>
+        <button type="button" data-ball="2">2</button>
+        <button type="button" data-ball="4">4 FOUR</button>
+        <button type="button" data-ball="6">6 SIX</button>
+        <button type="button" data-ball="W" style="border-color:#ff6259;color:#ff8f88;">W Wicket</button>
+        <button type="button" id="cs-auto" style="border-color:var(--gold);color:var(--gold);">Auto replay ↻</button>
+        <button type="button" id="cs-reset">Reset</button>
+      </div>
+    </div>
+
+    <!-- 3. Build Lab Sandboxes -->
+    <div id="buildlab-demo" hidden>
+      <div class="bl-tabs">
+        <button type="button" class="pill-btn bl-tab active" data-tab="hotel">Paradise Palace Hotel</button>
+        <button type="button" class="pill-btn bl-tab" data-tab="furever">FurEver Pet Care</button>
+      </div>
+      <div id="bl-hotel">
+        <p class="manual">Click any room to toggle booking state · Live occupancy: <strong id="hotel-occ" style="color:var(--gold)"></strong></p>
+        <div class="hotel-grid" id="hotel-grid"></div>
+      </div>
+      <div id="bl-furever" hidden>
+        <form class="pet-form" id="pet-form">
+          <label>Pet Name <input type="text" id="pet-name" placeholder="e.g. Milo" value="Milo" maxlength="30"></label>
+          <label>Service
+            <select id="pet-service">
+              <option>Full Grooming Spa</option>
+              <option>Veterinary Wellness Check</option>
+              <option>Vaccination &amp; Care</option>
+              <option>Daycare &amp; Play</option>
+            </select>
+          </label>
+          <label>Preferred Slot
+            <select id="pet-slot">
+              <option>10:00 AM</option>
+              <option>12:30 PM</option>
+              <option>04:00 PM</option>
+              <option>06:30 PM</option>
+            </select>
+          </label>
+          <button type="submit" class="pill-btn active" style="justify-self:start;padding:12px 20px;">Preview appointment ✓</button>
+        </form>
+        <div class="pet-ticket" id="pet-ticket" hidden></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ QUICK CLASSIC BENTO OVERVIEW SHEET ============ -->
+  <dialog id="overview" aria-labelledby="ov-title">
+    <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+    <div class="ov-hero">
+      <img class="ov-avatar" src="assets/images/profile.png" alt="Punith Gowda G" onerror="this.src='assets/images/profile.jpg'">
+      <div style="flex:1;min-width:220px;">
+        <p class="label">AI/ML Engineer &amp; Full Stack Developer · Bengaluru</p>
+        <h2 id="ov-title" style="margin:6px 0 4px;">Punith Gowda G</h2>
+        <p style="font-size:14px;">Final-year B.E. CSE at KSSEM (CGPA 8.98 / 10). Turning real-world data into ML systems and shipped web apps.</p>
+      </div>
+      <div class="ov-contact-row">
+        <a class="pill-btn active" href="assets/resume/resume.pdf" download>Resume PDF ↓</a>
+        <a class="pill-btn" href="mailto:punithgowdag789@gmail.com">Email</a>
+        <a class="pill-btn" href="https://github.com/Punith-Gowda-G" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="pill-btn" href="https://linkedin.com/in/Punith-Gowda-G" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+
+    <div class="ov-stats">
+      <div class="ov-stat"><strong>15+</strong><span>Projects Built</span></div>
+      <div class="ov-stat"><strong>350+</strong><span>LeetCode Solved</span></div>
+      <div class="ov-stat"><strong>8.98</strong><span>B.E. CSE CGPA</span></div>
+      <div class="ov-stat"><strong>4+</strong><span>Hackathons</span></div>
+    </div>
+
+    <div class="ov-sec-title">Featured Projects</div>
+    <div class="ov-filters">
+      <button type="button" class="pill-btn ov-filter active" data-filter="all">All</button>
+      <button type="button" class="pill-btn ov-filter" data-filter="ml">Machine Learning</button>
+      <button type="button" class="pill-btn ov-filter" data-filter="web">Web / Flask</button>
+    </div>
+    <div class="ov-projects">
+      <article class="ov-project" data-tags="ml web">
+        <h4>CricShift Win Probability</h4>
+        <p>Ball-by-ball win probability engine and live momentum tracker for cricket chases.</p>
+        <div class="ov-tags"><span>Python</span><span>Scikit-Learn</span><span>Pandas</span><span>Flask</span></div>
+        <div class="ov-links">
+          <a href="https://cricshift-1.onrender.com" target="_blank" rel="noopener">Live ↗</a>
+          <a href="https://github.com/Punith-Gowda-G/Cricket-Pro-app" target="_blank" rel="noopener">Code ↗</a>
+          <button type="button" data-jump-room="cricshift" style="color:var(--gold);">Enter room →</button>
+        </div>
+      </article>
+      <article class="ov-project" data-tags="ml web">
+        <h4>EstateIQ House Predictor</h4>
+        <p>Regression-based house valuation tool helping buyers estimate fair market prices.</p>
+        <div class="ov-tags"><span>Python</span><span>Flask</span><span>Regression</span></div>
+        <div class="ov-links">
+          <a href="https://house-price-predictor-six-nu.vercel.app/" target="_blank" rel="noopener">Live ↗</a>
+          <a href="https://github.com/Punith-Gowda-G/House_price_predictor" target="_blank" rel="noopener">Code ↗</a>
+          <button type="button" data-jump-room="estateiq" style="color:var(--gold);">Enter room →</button>
+        </div>
+      </article>
+      <article class="ov-project" data-tags="web">
+        <h4>Paradise Palace Hotel</h4>
+        <p>Room booking engine, availability grid, and guest management admin dashboard.</p>
+        <div class="ov-tags"><span>Flask</span><span>SQLite</span><span>Bootstrap</span></div>
+        <div class="ov-links">
+          <a href="https://paradisepalace.vercel.app/" target="_blank" rel="noopener">Live ↗</a>
+          <a href="https://github.com/Punith-Gowda-G/Hotel_Management" target="_blank" rel="noopener">Code ↗</a>
+          <button type="button" data-jump-room="buildlab" style="color:var(--gold);">Enter room →</button>
+        </div>
+      </article>
+      <article class="ov-project" data-tags="web">
+        <h4>FurEver Pet Care</h4>
+        <p>Pet care platform with customer/pet profiles, appointment slots, and admin tools.</p>
+        <div class="ov-tags"><span>Flask</span><span>SQLite</span><span>HTML/CSS</span></div>
+        <div class="ov-links">
+          <a href="https://furever-pet-care.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+          <a href="https://github.com/Punith-Gowda-G/Furever_pet_care" target="_blank" rel="noopener">Code ↗</a>
+          <button type="button" data-jump-room="buildlab" style="color:var(--gold);">Enter room →</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="ov-grid-2" style="margin-top:16px;">
+      <div class="ov-panel">
+        <div class="ov-sec-title" style="margin-top:0;">Skills &amp; Stack</div>
+        <ul>
+          <li><strong>Languages:</strong> Python, Java, C, SQL, DSA</li>
+          <li><strong>AI / ML:</strong> Scikit-Learn, NumPy, Pandas, Modeling</li>
+          <li><strong>Web &amp; DB:</strong> Flask, HTML, CSS, JavaScript, SQLite, MySQL</li>
+          <li><strong>Tools:</strong> Git, GitHub, VS Code, Postman</li>
+        </ul>
+      </div>
+      <div class="ov-panel">
+        <div class="ov-sec-title" style="margin-top:0;">Education &amp; Certifications</div>
+        <ul>
+          <li><strong>B.E. CSE (2023–2027)</strong> — KSSEM · CGPA 8.98 / 10</li>
+          <li><strong>AWS Cloud Developing &amp; Foundations</strong> (2026)</li>
+          <li><strong>Explore Machine Learning</strong> — Infosys Springboard (2026)</li>
+          <li><strong>AI Fundamentals</strong> — IBM SkillsBuild (2024)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ov-panel" style="margin-top:14px;">
+      <div class="ov-sec-title" style="margin-top:0;">Profiles &amp; Direct Contact</div>
+      <div class="ov-contact-row">
+        <button type="button" class="pill-btn" data-copy="punithgowdag789@gmail.com">Copy email</button>
+        <a class="pill-btn" href="tel:+917899688155">+91 7899688155</a>
+        <a class="pill-btn" href="https://leetcode.com/Punith-Gowda-G" target="_blank" rel="noopener">LeetCode (350+)</a>
+        <a class="pill-btn" href="https://www.codechef.com/users/punith_gowda_g" target="_blank" rel="noopener">CodeChef (1600)</a>
+        <a class="pill-btn" href="https://www.hackerrank.com/Punith_Gowda_G" target="_blank" rel="noopener">HackerRank (5★)</a>
+        <a class="pill-btn" href="https://www.kaggle.com/punithgowdag" target="_blank" rel="noopener">Kaggle</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/ride-audio.js"></script>
+  <script src="js/ride-city.js"></script>
+  <script src="js/ride-experience.js"></script>
+  <script src="js/ride-books.js"></script>
+  <script src="js/ride-demos.js"></script>
+  <script src="js/ride-objects.js"></script>
+  <script src="js/ride-rooms.js"></script>
+</body>
+</html>
